@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  tmdb-fixer:
+    image: painkiller0x0/tmdb-hosts-fixer:latest
+    build: . 
+    container_name: tmdb-hosts-fixer
+    restart: always
+    volumes:
+      - /etc/hosts:/etc/hosts
+      # (可选) 如果用户想自定义IP，取消下面这行的注释
+      # - ./ip_list.txt:/app/ip_list.txt
